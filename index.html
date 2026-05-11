@@ -1,0 +1,432 @@
+# Recreated USCP Screenshot Practice Exam
+
+Save this as `index.html` and upload to GitHub Pages or open locally in your browser.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USCP Screenshot Practice Exam</title>
+<style>
+body{
+  background:#0f172a;
+  color:white;
+  font-family:Arial,sans-serif;
+  margin:0;
+  padding:20px;
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+}
+.question{
+  background:#1e293b;
+  padding:18px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+button{
+  background:#38bdf8;
+  border:none;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.feedback{
+  margin-top:10px;
+  padding:10px;
+  border-radius:8px;
+  display:none;
+}
+.correct{background:#14532d;}
+.incorrect{background:#7f1d1d;}
+label{display:block;margin:8px 0;}
+.score{
+  position:sticky;
+  top:0;
+  background:#111827;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+  z-index:10;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>USCP Screenshot Practice Exam</h1>
+<p>Recreated from the original screenshots and notes.</p>
+<div class="score" id="scoreBox">Score: 0 / 50</div>
+<div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+{
+q:"Reasonable force under the Fourth Amendment is the amount of force that:",
+a:["The officer felt was necessary","An average citizen felt was necessary","An average officer would find reasonably necessary","Any force needed to win resistance"],
+c:2,
+e:"Force must be objectively reasonable under the circumstances."
+},
+{
+q:"If a prisoner complains of excessive pain after force is used, officers shall:",
+a:["Ignore complaints unless visible injury exists","Transport for medical treatment","Wait for supervisor approval before aid","Release the prisoner"],
+c:1,
+e:"Medical treatment must be provided when requested or reasonably needed."
+},
+{
+q:"An officer may destroy an animal with deadly force when the animal:",
+a:["Is annoying pedestrians","Represents a threat to the public","Is injured","Belongs to a suspect"],
+c:1,
+e:"Deadly force against animals is limited to public safety threats."
+},
+{
+q:"Threat Assessment Section prepares a ______ on subjects making threats.",
+a:["PD-251","Threat Assessment Report","Dossier","Investigative subpoena"],
+c:1,
+e:"TAS prepares a Threat Assessment Report."
+},
+{
+q:"Suspicious references to the Speaker are found during a consensual search. Who should be contacted?",
+a:["Traffic Division","Threat Assessment Section","Patrol Services","DMV"],
+c:1,
+e:"Threats toward protectees require TAS notification."
+},
+{
+q:"What report documents a USCP use of force incident?",
+a:["PD-255","Use of Force package","PD-168 only","Traffic NOI"],
+c:1,
+e:"Use of force incidents require official reporting documentation."
+},
+{
+q:"When responding to a duress alarm, officers should:",
+a:["Reset the alarm immediately","Quietly investigate the area","Ignore repeat alarms","Wait for maintenance"],
+c:1,
+e:"Duress alarms require quiet tactical investigation."
+},
+{
+q:"Dead tags occur when:",
+a:["Registration is current","Vehicle is reported stolen","Displayed tags are expired or invalid for the vehicle","Operator has no insurance"],
+c:2,
+e:"Dead tags are invalid or expired registrations."
+},
+{
+q:"A taxi driver refusing a passenger before entry based on destination violates:",
+a:["Traffic law","DFHV regulations","Felony statute","No law"],
+c:1,
+e:"Taxi destination restrictions are governed by DFHV regulations."
+},
+{
+q:"Simple Assault Domestic Violence arrestees should generally be:",
+a:["Citation released","Treated as lockups","Released to family","Issued NOI"],
+c:1,
+e:"SADV arrests are processed as lockups."
+},
+{
+q:"Which conduct is inattentive driving?",
+a:["Hands-free GPS use","Text messaging while driving","Calling 911","Using turn signal"],
+c:1,
+e:"Texting while driving constitutes inattentive/distracted driving."
+},
+{
+q:"Where should an officer stand at a walk-through magnetometer?",
+a:["Directly inside the WTM","Approximately 2 feet away facing incoming flow","Behind all visitors","Facing away from traffic"],
+c:1,
+e:"Proper positioning improves observation and officer safety."
+},
+{
+q:"The first officer at a crime scene should:",
+a:["Begin interviews immediately","Secure the scene and notify supervisor/CSSO","Move evidence to safe area","Leave if no suspect present"],
+c:1,
+e:"Initial scene security is the first priority."
+},
+{
+q:"Chain of custody documents:",
+a:["Witness statements only","Evidence transfers and custodians","Only photographs","Only seized narcotics"],
+c:1,
+e:"Chain of custody tracks evidence handling."
+},
+{
+q:"Flash lookouts should generally be broadcast within:",
+a:["30 minutes","10 minutes","1 hour","Only after supervisor approval"],
+c:1,
+e:"Flash lookouts should be immediate."
+},
+{
+q:"Show-up identifications should normally occur within:",
+a:["24 hours","2 hours","48 hours","7 days"],
+c:1,
+e:"Show-ups should occur reasonably close in time/location to the offense."
+},
+{
+q:"How many photos are commonly used in a photo lineup?",
+a:["3","5","9","12"],
+c:2,
+e:"Typical lineup practice uses suspect plus fillers totaling nine."
+},
+{
+q:"Miranda warnings for deaf or hard-of-hearing subjects should involve:",
+a:["Family interpretation","Interpreter/effective communication","Written note only","No warning required"],
+c:1,
+e:"Effective communication is required."
+},
+{
+q:"A custodial arrestee must generally be processed at USCP holding within:",
+a:["1 hour","2 hours","3 hours","6 hours"],
+c:2,
+e:"USCP policy allows three hours for processing before transport."
+},
+{
+q:"CCB processing generally allows approximately:",
+a:["15 minutes","1 hour","3 hours","Entire shift"],
+c:1,
+e:"CCB processing is generally one hour."
+},
+{
+q:"Code 2 response means:",
+a:["Lights and sirens emergency response","Direct response obeying traffic laws without emergency equipment","Officer discretion before end of tour","Supervisor-only response"],
+c:1,
+e:"Code 2 is urgent but non-emergency."
+},
+{
+q:"Code 3 response means:",
+a:["Emergency response","Response before end of tour","Vehicle pursuit","Mandatory SWAT activation"],
+c:1,
+e:"Code 3 is lower-priority response."
+},
+{
+q:"During Code 1 response at a red light officers shall:",
+a:["Drive through at full speed","Slow/stop if needed and proceed safely","Turn off siren","Ignore traffic"],
+c:1,
+e:"Due regard still applies during emergency response."
+},
+{
+q:"Vehicle pursuits are authorized primarily for:",
+a:["Traffic offenses","Violent felonies involving serious threat","Parking offenses","All fleeing suspects"],
+c:1,
+e:"USCP pursuit policy is narrowly limited."
+},
+{
+q:"Primary pursuit unit siren tone should generally be:",
+a:["Yelp","Wail","Air horn only","Silent"],
+c:1,
+e:"Primary uses Wail, secondary uses Yelp."
+},
+{
+q:"Secondary pursuit unit siren tone should generally be:",
+a:["Yelp","Wail","Silent","PA system only"],
+c:0,
+e:"Secondary units generally use Yelp."
+},
+{
+q:"Pursuits for misdemeanors are:",
+a:["Authorized","Discouraged but allowed","Not authorized","Supervisor discretion only"],
+c:2,
+e:"Policy prohibits pursuits for misdemeanors."
+},
+{
+q:"If the suspect barricades with no victims present officers should:",
+a:["Rush immediately","Contain/isolate and prepare to act","Leave scene","Deactivate perimeter"],
+c:1,
+e:"Containment is appropriate when no active violence exists."
+},
+{
+q:"NICER stands for:",
+a:["Neutralize, Isolate, Contain, Evaluate, Report","Notify, Identify, Capture, Evacuate, Rescue","None of the above","National Incident Command Emergency Response"],
+c:0,
+e:"NICER is the active threat response model."
+},
+{
+q:"Indicators during active threat response may include:",
+a:["Bodies, blood, brass","Traffic tickets","Construction cones","Parking signs"],
+c:0,
+e:"Indicators help direct officers toward the threat."
+},
+{
+q:"Stimulus indicators include:",
+a:["Expired tags","Gunshots and screaming victims","Broken windows only","Witness interviews"],
+c:1,
+e:"Stimulus provides direct clues to the threat location."
+},
+{
+q:"The link-up procedure refers to:",
+a:["Court paperwork","Officers joining together to take action","DMV processing","Evidence storage"],
+c:1,
+e:"Link-up is tactical team formation during active threat response."
+},
+{
+q:"Psychological effects during active threat incidents may include:",
+a:["Improved memory","Fight, flight, or freeze","Perfect hearing","No stress response"],
+c:1,
+e:"Stress responses are expected physiological reactions."
+},
+{
+q:"Tunnel vision and auditory exclusion are examples of:",
+a:["Criminal behavior","Physiological effects under stress","Evidence contamination","Miranda violations"],
+c:1,
+e:"These are common stress responses."
+},
+{
+q:"Unauthorized Capitol Grounds vehicles generally include:",
+a:["Metro buses","Commercial vehicles over 1.25 tons","USCP vehicles","AOC vehicles"],
+c:1,
+e:"Heavy commercial vehicles are restricted."
+},
+{
+q:"TIMP officers are responsible for:",
+a:["Traffic court only","Interdicting unauthorized/vehicle-of-interest traffic","Court papering","DMV hearings"],
+c:1,
+e:"TIMP checkpoints protect Capitol Grounds access points."
+},
+{
+q:"If consent to search a vehicle is denied at a TIMP checkpoint officers should:",
+a:["Force entry","Divert vehicle and take appropriate action","Ignore vehicle","Arrest automatically"],
+c:1,
+e:"Administrative search requires consent absent independent legal authority."
+},
+{
+q:"An NOI written in error after leaving the scene requires:",
+a:["Nothing","Supervisor notification and CP-320","Immediate arrest","Traffic court hearing"],
+c:1,
+e:"Incorrect NOIs require cancellation procedures."
+},
+{
+q:"Spoiled or defaced NOI sets should be:",
+a:["Thrown away","Voided and submitted with CP-564","Kept for later use","Hidden"],
+c:1,
+e:"Spoiled NOIs must be documented and turned in."
+},
+{
+q:"Parking NOIs on unoccupied vehicles should be placed:",
+a:["Inside vehicle","Under driver-side wiper pink side up","On rear bumper","At nearest station"],
+c:1,
+e:"This is standard NOI placement procedure."
+},
+{
+q:"All issued NOIs are turned in:",
+a:["Weekly","At end of tour","Monthly","Only after conviction"],
+c:1,
+e:"NOIs are submitted at the end of the tour."
+},
+{
+q:"The OAG prosecutes:",
+a:["Federal felonies only","Juveniles, traffic, and quality-of-life offenses","Murders only","Civil suits only"],
+c:1,
+e:"OAG handles many local/DC offenses."
+},
+{
+q:"The USAO prosecutes:",
+a:["Only parking violations","Adult criminal DC and federal offenses","School truancy","Building permits"],
+c:1,
+e:"USAO handles serious adult criminal offenses."
+},
+{
+q:"OAH handles hearings for:",
+a:["Homicides","Title 31 DFHV violations","Federal felonies","Juvenile detention"],
+c:1,
+e:"OAH handles administrative DFHV matters."
+},
+{
+q:"Only in-person papering is generally done for:",
+a:["Parking tickets","Juveniles","Federal warrants","Civil suits"],
+c:1,
+e:"Juvenile cases require in-person papering."
+},
+{
+q:"If an officer misses a papering phone call from USAO:",
+a:["Nothing happens","Case may be no-papered","Automatic conviction occurs","Supervisor is arrested"],
+c:1,
+e:"Officers must remain available for papering calls."
+},
+{
+q:"WALES is:",
+a:["Federal prison system","DC law enforcement records system","Court scheduling system","Evidence database"],
+c:1,
+e:"WALES is operated through MPD systems."
+},
+{
+q:"NCIC is maintained by:",
+a:["USCP","FBI","DMV","Capitol Board"],
+c:1,
+e:"NCIC is the FBI national records system."
+},
+{
+q:"Large capacity feeding devices in DC generally hold more than:",
+a:["5 rounds","10 rounds","15 rounds","30 rounds"],
+c:1,
+e:"DC defines LCFDs as more than 10 rounds."
+},
+{
+q:"LEOSA does not override:",
+a:["State laws","Private property restrictions and certain federal restrictions","All firearm restrictions","Traffic law"],
+c:1,
+e:"LEOSA has important limitations."
+},
+{
+q:"USCP jurisdiction primarily covers:",
+a:["Entire DMV region","Capitol Buildings and Grounds","All federal property","Only Senate buildings"],
+c:1,
+e:"USCP primary jurisdiction centers on Capitol Grounds."
+}
+];
+
+const quiz = document.getElementById('quiz');
+let score = 0;
+
+questions.forEach((item,index)=>{
+  const div = document.createElement('div');
+  div.className='question';
+
+  let answers='';
+  item.a.forEach((choice,i)=>{
+    answers += `
+      <label>
+        <input type="radio" name="q${index}" value="${i}">
+        ${choice}
+      </label>`;
+  });
+
+  div.innerHTML = `
+    <h3>Question ${index+1}</h3>
+    <p>${item.q}</p>
+    ${answers}
+    <button onclick="checkAnswer(${index}, ${item.c})">Check Answer</button>
+    <div class="feedback" id="feedback${index}"></div>
+  `;
+
+  quiz.appendChild(div);
+});
+
+function checkAnswer(index,correct){
+  const selected = document.querySelector(`input[name=q${index}]:checked`);
+  const feedback = document.getElementById(`feedback${index}`);
+
+  if(!selected){
+    alert('Select an answer first.');
+    return;
+  }
+
+  if(feedback.dataset.done === 'true') return;
+
+  const chosen = Number(selected.value);
+
+  if(chosen === correct){
+    feedback.className='feedback correct';
+    feedback.innerHTML='Correct';
+    score++;
+  } else {
+    feedback.className='feedback incorrect';
+    feedback.innerHTML=`Incorrect. Correct answer: ${questions[index].a[correct]}<br><br>${questions[index].e}`;
+  }
+
+  feedback.style.display='block';
+  feedback.dataset.done='true';
+  document.getElementById('scoreBox').innerText=`Score: ${score} / ${questions.length}`;
+}
+</script>
+</body>
+</html>
+```
